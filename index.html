@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dron Explorador 3D — Proyecto final de Graficación</title>
+<meta name="description" content="Juego 3D hecho en Processing: jugar en el navegador, descargar el ejecutable, el código y los manuales.">
+<style>
+  :root { --fondo: #0B1226; --panel: #121C36; --borde: #24345C; --acento: #78BEFF; --texto: #E4ECF7; --suave: #9FB3CC; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  a { color: var(--acento); }
+  .ancho { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header { background: linear-gradient(160deg, #0B1226 0%, #16365F 60%, #2B5C9A 100%); padding: 34px 0 46px; position: relative; overflow: hidden; }
+  header::after { content: ''; position: absolute; top: 0; right: 12%; width: 140px; height: 100%; background: rgba(120,190,255,.08); transform: skewX(-14deg); }
+  .escuela { font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: #9CCBFF; }
+  h1 { font-size: clamp(36px, 6vw, 62px); margin: 10px 0 4px; transform: skewX(-8deg); transform-origin: left; letter-spacing: .5px; }
+  .sub { color: #CFE3FF; font-size: 18px; margin: 0 0 24px; }
+  .heroe { display: grid; grid-template-columns: 1.55fr 1fr; gap: 26px; align-items: center; position: relative; z-index: 1; }
+  .heroe img { width: 100%; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.45); display: block; }
+  .botones { display: flex; flex-direction: column; gap: 12px; }
+  .btn { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 12px; text-decoration: none; color: var(--texto);
+         background: rgba(18,28,54,.85); border: 1px solid var(--borde); transition: transform .12s, border-color .12s; }
+  .btn:hover { transform: translateY(-2px); border-color: var(--acento); }
+  .btn b { display: block; font-size: 17px; }
+  .btn span { color: var(--suave); font-size: 13.5px; }
+  .btn .ico { font-size: 26px; width: 34px; text-align: center; }
+  .btn.principal { background: var(--acento); color: #0B1226; border-color: var(--acento); }
+  .btn.principal span { color: #1D3557; }
+  section { padding: 40px 0 10px; }
+  h2 { font-size: 26px; margin: 0 0 14px; color: #fff; }
+  h2::before { content: ''; display: inline-block; width: 6px; height: 22px; background: var(--acento); margin-right: 10px; transform: skewX(-14deg); vertical-align: -3px; }
+  .rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tarjeta { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 16px 18px; }
+  .tarjeta h3 { margin: 0 0 6px; font-size: 17px; color: var(--acento); }
+  .tarjeta p { margin: 0; color: var(--suave); font-size: 14.5px; }
+  .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .galeria figure { margin: 0; }
+  .galeria img { width: 100%; border-radius: 8px; display: block; }
+  .galeria figcaption { font-size: 13px; color: var(--suave); margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; background: var(--panel); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--borde); }
+  th { background: #16365F; }
+  kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; background: #1D2B4D; border: 1px solid #36507F; border-radius: 4px; padding: 1px 6px; }
+  ol li { margin: 4px 0; }
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  footer { margin-top: 46px; padding: 26px 0 40px; background: #08101F; color: var(--suave); font-size: 14px; }
+  footer b { color: var(--texto); }
+  .pendiente { opacity: .55; pointer-events: none; }
+  @media (max-width: 820px) { .heroe, .rejilla, .galeria, .pasos { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="ancho">
+    <div class="escuela">Tecnológico Nacional de México · Campus Chilpancingo</div>
+    <h1>DRON EXPLORADOR 3D</h1>
+    <p class="sub">Proyecto final de Graficación · Ingeniería en Sistemas Computacionales</p>
+    <div class="heroe">
+      <img src="img/portada.jpg" alt="Dron Explorador 3D en pleno vuelo">
+      <div class="botones">
+        <a class="btn principal" href="jugar/index.html"><span class="ico">▶</span><div><b>Jugar en el navegador</b><span>Sin instalar nada · teclado, ratón o mando</span></div></a>
+        <a class="btn" href="descargas/DronExplorador_Codigo.zip" download><span class="ico">⬇</span><div><b>Descargar el juego completo</b><span>Código para Processing 4 + manuales · 5 misiones, combate, carrera y hangar</span></div></a>
+        <a class="btn" href="docs/Manual_Usuario.pdf"><span class="ico">📘</span><div><b>Manual de usuario</b><span>Instalación, controles, modos de juego</span></div></a>
+        <a class="btn" href="docs/Manual_Tecnico.pdf"><span class="ico">🛠</span><div><b>Manual técnico</b><span>Arquitectura y código explicado línea por línea</span></div></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="ancho">
+  <section>
+    <h2>El juego</h2>
+    <p>Pilota un dron cuadricóptero por una ciudad 3D de 11 × 11 manzanas. Completa las <b>5 misiones</b> (anillos, entregas con un paquete colgante,
+       tormenta, zona vigilada de noche y torretas), llega lejos en la <b>Carrera infinita</b> —que se puede jugar moviendo un objeto frente a la
+       cámara web— y sobrevive a las oleadas del modo <b>Combate</b>. Con las monedas compras mejoras y pinturas en el Hangar.</p>
+    <div class="rejilla">
+      <div class="tarjeta"><h3>Escena 3D + interfaz 2D</h3><p>Ciudad con texturas generadas por código, tráfico, aves y clima; HUD, minimapa y menús encima.</p></div>
+      <div class="tarjeta"><h3>Transformaciones</h3><p>Traslación, rotación, escalado, sesgado y espejo, con jerarquías mundo → dron → brazo → hélice.</p></div>
+      <div class="tarjeta"><h3>Animación</h3><p>Fotogramas clave con interpolación Catmull-Rom, física de vuelo, péndulo y parvadas (boids).</p></div>
+      <div class="tarjeta"><h3>Iluminación</h3><p>Ambiental, difusa, especular y reflectores; cuatro ambientes: día, tormenta, atardecer y noche.</p></div>
+      <div class="tarjeta"><h3>5 cámaras</h3><p>Persecución (3.ª persona), cámara del dron (1.ª persona), aérea, órbita y fija (estática).</p></div>
+      <div class="tarjeta"><h3>Controles</h3><p>Teclado, ratón, mando de Xbox / GameSir / PlayStation (esquema del helicóptero de GTA V) y cámara web.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Capturas</h2>
+    <div class="galeria" id="galeria"></div>
+  </section>
+
+  <section>
+    <h2>Cómo jugar</h2>
+    <div class="pasos">
+      <div class="tarjeta"><h3>1 · En el navegador</h3><p>Pulsa <b>Jugar en el navegador</b>. Funciona en Chrome, Edge, Firefox y Safari. Es una versión ligera con las misiones de anillos, las 5 cámaras y los 3 ambientes.</p></div>
+      <div class="tarjeta"><h3>2 · Juego completo</h3><p>Descarga el juego completo: trae las 5 misiones, el combate, la carrera con cámara web y el hangar. Se abre con Processing.</p></div>
+      <div class="tarjeta"><h3>3 · Cómo abrirlo</h3><p>Instala <a href="https://processing.org/download">Processing 4</a> y las librerías <b>Sound</b> y <b>Video</b>; abre <code>DronExplorador.pde</code> y presiona ▶.</p></div>
+    </div>
+    <h3 style="margin-top:26px">Controles principales</h3>
+    <table>
+      <tr><th>Acción</th><th>Teclado y ratón</th><th>Mando</th></tr>
+      <tr><td>Encender / apagar motores</td><td><kbd>ESPACIO</kbd></td><td>Y (o RT)</td></tr>
+      <tr><td>Subir / bajar</td><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>RT / LT</td></tr>
+      <tr><td>Moverse</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Palanca izquierda</td></tr>
+      <tr><td>Girar</td><td><kbd>←</kbd> <kbd>→</kbd> o <kbd>Q</kbd> <kbd>E</kbd></td><td>LB / RB</td></tr>
+      <tr><td>Mirar alrededor</td><td>Clic derecho + arrastrar</td><td>Palanca derecha</td></tr>
+      <tr><td>Cambiar cámara</td><td><kbd>C</kbd></td><td>B</td></tr>
+      <tr><td>Turbo</td><td><kbd>SHIFT</kbd></td><td>L3</td></tr>
+      <tr><td>Pausa</td><td><kbd>ESC</kbd> o <kbd>P</kbd></td><td>Start</td></tr>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <b>Dron Explorador 3D</b> · Proyecto final de <b>Graficación</b><br>
+    Alumno: <b>Villanueva Pantaleon Bryan Alexis</b> · Docente: <b>Cordova Portillo Mauricio</b><br>
+    Ingeniería en Sistemas Computacionales · 6.º semestre · Grupo S6A<br>
+    Tecnológico Nacional de México, Campus Chilpancingo · Chilpancingo de los Bravo, Gro. · 2026<br>
+    Hecho con Processing 4 (Java, P3D). Versión web con WebGL.
+  </div>
+</footer>
+
+<script>
+  // ===== Datos que se editan al publicar =====
+  // Capturas de la galería (archivo en img/ y pie de foto). Las que no existan se ocultan solas.
+  const GALERIA = [
+    ['09_camara_persecucion.jpg', 'Cámara de persecución'], ['10_camara_del_dron.jpg', 'Cámara del dron (1.ª persona)'],
+    ['12_camara_orbita.jpg', 'Cámara orbital'], ['17_mision_noche.jpg', 'Misión 4: zona vigilada de noche'],
+    ['19_combate.jpg', 'Modo Combate'], ['21_carrera_infinita.jpg', 'Carrera infinita'],
+    ['05_hangar.jpg', 'Hangar: mejoras y pinturas'], ['16_mision_tormenta.jpg', 'Misión 3: tormenta'],
+    ['web_persecucion.jpg', 'Versión web: persecución'], ['web_noche.jpg', 'Versión web: noche'],
+    ['web_orbita.jpg', 'Versión web: atardecer en órbita'], ['web_aerea.jpg', 'Versión web: cámara aérea'],
+    ['web_fpv.jpg', 'Versión web: cámara del dron'], ['web_menu.jpg', 'Versión web: menú'],
+  ];
+  const g = document.getElementById('galeria');
+  for (const [archivo, pie] of GALERIA) {
+    const f = document.createElement('figure');
+    f.innerHTML = `<img src="img/${archivo}" alt="${pie}" loading="lazy"><figcaption>${pie}</figcaption>`;
+    f.querySelector('img').onerror = () => f.remove();
+    g.appendChild(f);
+  }
+</script>
+</body>
+</html>

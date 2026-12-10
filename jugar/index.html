@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dron Explorador 3D — Jugar en el navegador</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0B1226; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  canvas { position: fixed; inset: 0; display: block; }
+  #hud { cursor: default; }
+  .aviso { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column;
+           color: #CFE3FF; font-size: 18px; text-align: center; gap: 10px; }
+  #sinwebgl { display: none; background: #0B1226; }
+  a { color: #78BEFF; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+<div id="cargando" class="aviso">Construyendo la ciudad…</div>
+<div id="sinwebgl" class="aviso"><b>Tu navegador no tiene WebGL activado.</b>
+  Prueba con Chrome, Edge, Firefox o Safari actualizados, o descarga la versión para computadora.
+  <a href="../index.html">← Volver a la página del proyecto</a></div>
+<script src="juego.js"></script>
+</body>
+</html>
